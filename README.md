@@ -54,6 +54,12 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 defaults -currentHost write -globalDomain NSStatusItemSpacing -int 12
 ```
 
+### Hide System & App Protection Override
+
+```zsh
+sudo defaults write /Library/Preferences/FeatureFlags/Domain/TCC AX_TRANSPARENCY_INDICATOR -dict Enabled -bool false
+```
+
 ### `~/`
 
 - .zshrc
