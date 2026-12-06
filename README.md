@@ -77,6 +77,6 @@ Generated with: https://hidutil-generator.netlify.app/
 
 - settings.json
 
-### `~/.config/powershell/`
+### `~/.config/powershell/` or `~/Documents/PowerShell`
 
 - profile.ps1
