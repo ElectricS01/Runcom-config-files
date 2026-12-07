@@ -57,7 +57,8 @@ defaults -currentHost write -globalDomain NSStatusItemSpacing -int 12
 ### Hide System & App Protection Override
 
 ```zsh
-sudo defaults write /Library/Preferences/FeatureFlags/Domain/TCC AX_TRANSPARENCY_INDICATOR -dict Enabled -bool false
+defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
+defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
 ```
 
 ### `~/`
