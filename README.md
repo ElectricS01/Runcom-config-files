@@ -70,7 +70,11 @@ defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStat
 
 ### `~/library/LaunchAgents/`
 
-Generated with: https://hidutil-generator.netlify.app/
+```zsh
+mapping=$(plutil -extract ProgramArguments.3 raw -o - "~/Library/LaunchAgents/com.local.KeyRemapping.plist") && hidutil property --set "$mapping"
+```
+
+Generated with: https://better-hidutil-generator.netlify.app/
 
 - com.local.KeyRemapping.plist
 
