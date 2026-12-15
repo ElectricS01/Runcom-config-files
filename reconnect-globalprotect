@@ -1,0 +1,29 @@
+#!/bin/bash
+set -eu
+/usr/bin/open -a GlobalProtect
+/usr/bin/osascript <<'APPLESCRIPT'
+with timeout of 12 seconds
+  tell application "System Events"
+    repeat 16 times
+      if exists application process "GlobalProtect" then exit repeat
+      delay 0.25
+    end repeat
+    tell application process "GlobalProtect"
+      if not (exists window 1) then
+        click (first menu bar item of menu bar 2 whose description is "status menu")
+      end if
+      repeat 16 times
+        if exists window 1 then
+          if exists (first button of window 1 whose name is "Connect" and enabled is true) then
+            click (first button of window 1 whose name is "Connect" and enabled is true)
+            return "Clicked GlobalProtect Connect."
+          end if
+        end if
+        delay 0.25
+      end repeat
+      error "No enabled GlobalProtect Connect button found. Check the GlobalProtect panel."
+    end tell
+  end tell
+end timeout
+APPLESCRIPT
+exit 1

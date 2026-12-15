@@ -15,7 +15,7 @@ Commands, My Zsh config, and other rc(runcom) config files
 ### Install Apps
 
 ```zsh
-brew install microsoft-word microsoft-powerpoint microsoft-excel helium-browser zed@preview
+brew install microsoft-word microsoft-powerpoint microsoft-excel helium-browser zed@preview hex-fiend
 ```
 
 ### Install Utilities
@@ -67,6 +67,7 @@ defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStat
 - .vimrc
 - .gitconfig
 - toggle-globalprotect-background
+- reconnect-globalprotect
 
 ### `~/library/LaunchAgents/`
 
